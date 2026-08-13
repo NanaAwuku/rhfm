@@ -1,0 +1,36 @@
+{
+  "name": "rhfm",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,admin -c cyan,magenta \"npm:dev:web\" \"npm:dev:admin\"",
+    "dev:web": "npm run dev -w @rhfm/web",
+    "dev:admin": "npm run dev -w @rhfm/admin",
+    "build": "npm run build -w @rhfm/web && npm run build -w @rhfm/admin",
+    "build:web": "npm run build -w @rhfm/web",
+    "build:admin": "npm run build -w @rhfm/admin",
+    "preview:web": "npm run preview -w @rhfm/web",
+    "preview:admin": "npm run preview -w @rhfm/admin",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "msw:init": "npm run msw:init -w @rhfm/web && npm run msw:init -w @rhfm/admin",
+    "check:contract": "VITE_API_URL=http://localhost/api tsx scripts/check-contract.mts"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "tsx": "^4.23.12",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "msw": {
+    "workerDirectory": [
+      "apps/web/public",
+      "apps/admin/public"
+    ]
+  }
+}

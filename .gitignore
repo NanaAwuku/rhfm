@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+.react-router/
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+.vite/
+coverage/
